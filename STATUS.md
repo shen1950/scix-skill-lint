@@ -12,7 +12,7 @@
 - 测试：`tests/test_skill_lint.py` + `tests/test_skill_report.py`，共 **38 项 unittest 全绿**（`py -3 -B -m unittest discover -s tests`）；覆盖正常 Skill 零 error、缺 SKILL.md/缺 frontmatter/缺 description/YAML 解析失败、多余字段、非 kebab-case、bohrium- 前缀、目录名不一致、description 过长/多行、引用路径不存在、硬编码绝对路径、py 语法错误、凭据/邮箱/手机号扫描与隐藏、缺触发与边界描述、非标准库与 requirements、未指定 UTF-8、未知脚本不默认执行、--run-noargs 开关、云包大文件/不应上传目录/ZIP 上限、触发提示词、YAML 退化解析、规则表与文档一致性、自检零 error、`--json` 结构、`--out-dir` 文件、退出码与 `--fail-on`、缺目录退出码 2、README 不覆盖已有文件、提交说明模板与占位符。
 - 自检：error 0 / warn 1（`output/` 目录本身，属本地报告目录）/ info 2（yaml 可选依赖 + tests 发现）；报告在 `output/self-lint/`。
 - 本机安装：`C:\Users\LENOVO\.bohrium\skills\scix-skill-lint\`，只含 `SKILL.md`、`scripts/skill_lint.py`、`scripts/skill_report.py`、`references/rules.md`；逐文件 sha256 与工作副本一致。未触碰 `.bohrium/skills/` 下其他目录。
-- GitHub：已本地 `git init` + 初始提交（见下）；**尚未 push**，等用户确认后推 `github.com/shen1950/scix-skill-lint`（公开、MIT）。
+- GitHub：已推送至公开仓库 `https://github.com/shen1950/scix-skill-lint`（`main` 分支，MIT），通过 GitHub API 创建仓库（`shen1950` 身份）并走 SSH push；token 未落盘、未进日志。
 
 ## 真实只读体检：4 个已有 Skill
 
@@ -48,19 +48,13 @@
 - 对已有 Skill 跑 `--help` 时若不禁止写字节码会在 `scripts/__pycache__` 落地文件：本工具子进程强制 `-B` + `PYTHONDONTWRITEBYTECODE=1`，`skill_report.py` 也在 import 前置 `sys.dont_write_bytecode = True`。
 - Windows 控制台中文乱码只是终端编码显示问题，报告文件为 UTF-8；脚本入口已 `reconfigure(encoding="utf-8")`。
 
-## GitHub 推送（待确认）
+## GitHub 推送（已完成）
 
-本地仓库已提交初始 commit。推送需要用户明确确认后执行（公开仓库、MIT，使用本机 shen1950 的 git 凭据）：
-
-```bash
-git remote add origin git@github.com:shen1950/scix-skill-lint.git
-git push -u origin main
-```
-
-仓库地址（待推送后生效）：`https://github.com/shen1950/scix-skill-lint`
+- 仓库：`https://github.com/shen1950/scix-skill-lint`（public，MIT，`main` 分支）
+- 远程：`origin = git@github.com:shen1950/scix-skill-lint.git`
+- 方式：用户在本对话确认后，先用系统凭据管理器里的 GitHub token 通过 API 验证身份（`shen1950`）并创建公开仓库，再用 SSH 推送；token 仅在内存使用，未写入任何文件或日志。
 
 ## 下一步建议
 
-1. 用户确认后推送 GitHub 并把仓库地址写入 README/STATUS。
-2. 用本工具给 4 个旧 Skill 做上云暂存：`bohrium-photon-guard → scix-photon-guard`（改 SKILL.md `name` 与正文称呼），其余三个保留原名；复制到暂存目录后剔除 `.git`/`_scratch`/`output`/`__pycache__`、处理 STATUS/README 里的本机路径与个人邮箱，再跑 `skill_lint.py` 确认 error 0 与关键 warn 清零 → 打 ZIP → `bohr skills preflight/commit/publish`（private）。
-3. 用 `python scripts/skill_report.py readme/submit` 为每个上云 Skill 生成 README 草稿与共建提交说明。
+1. 用本工具给 4 个旧 Skill 做上云暂存：`bohrium-photon-guard → scix-photon-guard`（改 SKILL.md `name` 与正文称呼），其余三个保留原名；复制到暂存目录后剔除 `.git`/`_scratch`/`output`/`__pycache__`、处理 STATUS/README 里的本机路径与个人邮箱，再跑 `skill_lint.py` 确认 error 0 与关键 warn 清零 → 打 ZIP → `bohr skills preflight/commit/publish`（private）。
+2. 用 `python scripts/skill_report.py readme/submit` 为每个上云 Skill 生成 README 草稿与共建提交说明。

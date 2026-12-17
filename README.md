@@ -3,6 +3,7 @@
 面向玻尔·科学空间（Bohrium / SciX）本地 Skill 作者的上云前质量工具：离线、只读、只用 Python 标准库，体检 8 个维度、输出 Markdown + JSON 报告，并生成 README 草稿与生态共建提交说明模板。
 
 - 本仓库同时是一个可直接安装到玻尔客户端的 Skill：`SKILL.md` 在仓库根，`scripts/`、`references/` 随包。
+- 仓库地址：`https://github.com/shen1950/scix-skill-lint`（MIT，公开）。
 - 只依赖 Python 3 标准库；装有 PyYAML 时用它解析 frontmatter，否则自动退化为内置最小解析器。
 - 不联网、不启动浏览器、不修改被体检的 Skill 目录。
 
