@@ -13,6 +13,7 @@
 - 自检：error 0 / warn 1（`output/` 目录本身，属本地报告目录）/ info 2（yaml 可选依赖 + tests 发现）；报告在 `output/self-lint/`。
 - 本机安装：`C:\Users\LENOVO\.bohrium\skills\scix-skill-lint\`，只含 `SKILL.md`、`scripts/skill_lint.py`、`scripts/skill_report.py`、`references/rules.md`；逐文件 sha256 与工作副本一致。未触碰 `.bohrium/skills/` 下其他目录。
 - GitHub：已推送至公开仓库 `https://github.com/shen1950/scix-skill-lint`（`main` 分支，MIT），通过 GitHub API 创建仓库（`shen1950` 身份）并走 SSH push；token 未落盘、未进日志。
+- 玻尔云端：已发布为 Skill `scix-skill-lint`（skillId `2590`，versionId `skillver_Im4brpSnnGcu6Bv8NlQ0Mase`，v1.0.0，visibility 已设 public；`scixVisible=false` 待平台审核/人工开启），详见 `output/cloud-publish/release-record.md`。
 
 ## 真实只读体检：4 个已有 Skill
 
@@ -34,12 +35,21 @@
 - **experiment-repro-audit**：仅 `.git` 与 `_scratch/` 的 `CLOUD003` warn；脚本检查与 frontmatter/描述全部通过，状态最干净。
 - **特别注意**：4 个 Skill 的 SKILL.md frontmatter 均合法（name/description 合规、描述含触发与不触发边界、引用路径均存在），上云前主要要做的是「改名（photon-guard）+ 清理暂存包 + 处理 STATUS/README 中的本机路径与个人邮箱 + 顺手删 `__pycache__`」。
 
+## 玻尔云端发布（已完成）
+
+- 云端名称 `scix-skill-lint`；skillId `2590`；versionId `skillver_Im4brpSnnGcu6Bv8NlQ0Mase`；v1.0.0；publishedAt `2026-12-17T19:14:48.389Z`；checksum `eeb997d364fc06d3a5c6c56f006d75bc80593e5ae67c11f723d3cf43e1fb2164`。
+- 暂存包：`_scratch/cloud-stage/scix-skill-lint.zip`（39,185 字节，单层目录，仅 SKILL.md + scripts/ + references/）；暂存包体检 `output/cloud-publish/stage-lint/`：**error 0 / warn 0 / info 1**。
+- 链路：查重（list/search 无同名）→ preflight（stagingId `ebf5eafc-9e0f-4505-a166-efed819181ac`，无冲突）→ commit create（draftRevision 1）→ draft get → publish-check（publishable=true，五项全 passed）→ draft publish → visibility private（ok）→ visibility public（ok）。
+- 回读：detail `stableSkillId=2590`、`versioningState=ready`、`scixVisible=false`、`certified=false`；versions list 1 条 v1。
+- 回执与详情：`output/cloud-publish/receipts/`（01-preflight … 10-versions）与 `output/cloud-publish/release-record.md`；未输出或落盘任何凭据。
+- 待办：`scixVisible=false`（科学空间展示开关，`certified=false`，需平台审核或网页端手动开启）；云端页面链接待网页端核对。
+
 ## 已知限制（如实）
 
 - `TRIG001`/`TRIG002` 只是关键词启发式，不是模型调用；自测提示词为机械模板，触发效果需在真实会话验证。
 - 只读离线，不登录/不调用 `bohr`、不启浏览器、不上传；不能替代云端 `publish-check` 与同名冲突检查。
 - 默认不执行未知脚本/测试：`--help` 仅对同时有 argparse + `__main__` 守卫的 Python 脚本以 `-B` 子进程运行（15s 超时，仍可能有导入期副作用，可 `--no-run-help`）；无参数直跑与 tests 需显式 `--run-noargs` / `--run-tests`。
-- ZIP 体积为内存 deflate 估算（排除 `.git`/`__pycache__`/`_scratch`/`output`/`.ws*`/`*.pyc`），实际以 `bohr skills preflight` 为准；ZIP 内布局（SKILL.md 在根或单层目录）未实测。
+- ZIP 体积为内存 deflate 估算（排除 `.git`/`__pycache__`/`_scratch`/`output`/`.ws*`/`*.pyc`），实际以 `bohr skills preflight` 为准；ZIP 内布局（单层目录 `scix-skill-lint/`）已于 2026-12-18 实测通过 preflight 与 publish-check（fileCount 3、checkedTotalBytes 107978，SKILL.md 作为 skillContent 单独校验 passed）。
 - 凭据/隐私/绝对路径扫描跳过 `output/`、`_scratch/`、`.git/`、`__pycache__/` 与 >2MiB 文件；`LICENSE` 不扫邮箱；占位域名 example.com/org/net 不报；模式有限，可能漏检或需人工确认误报；Windows 盘符路径要求已知用户目录段或至少两级路径段（避免把源码里的 `f:\n` 转义当路径）。
 - 无 PyYAML 时使用最小顶层标量解析器，复杂 YAML 可能误报 `FM003`。
 

@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "data": {
+    "name": "scix-skill-lint",
+    "visibility": "private"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "df6d8e57-b32b-4317-9744-2d5739ac2297",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills visibility",
+    "duration_ms": 243,
+    "timestamp": 1797534892
+  }
+}

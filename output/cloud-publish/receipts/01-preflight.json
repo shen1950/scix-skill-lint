@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "data": {
+    "conflict": null,
+    "description": "玻尔·科学空间（Bohrium / SciX）本地 Skill 上云前体检与发布助手：检查 frontmatter、命名（kebab-case、bohrium- 前缀、目录名一致）、相对路径、脚本语法与 --help、触发/非触发描述、可移植性与第三方依赖、ZIP 体积与凭据/隐私泄露，输出 Markdown/JSON 体检报告与应触发/不应触发/边界自测提示词，并可生成 README 草稿与生态共建提交说明模板。当用户说「体检这个 Skill」「上云前检查」「发布前检查 SKILL.md」「生成 Skill README」「写玻尔共建提交说明」「查 Skill 能不能发布」时使用。不用于实际执行 bohr skills 发布或登录命令、不修改 Skill 业务逻辑或修复代码、不做 Skill 内容质量评审或学术审稿，也不用于检查非 Skill 目录的普通代码仓库。",
+    "expiresAt": "2026-12-17T19:44:36.567Z",
+    "name": "scix-skill-lint",
+    "source": "upload",
+    "stagingId": "ebf5eafc-9e0f-4505-a166-efed819181ac",
+    "version": "1.0.0"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "039cae40-55ab-4ca8-a41b-a05afc35188d",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills preflight",
+    "duration_ms": 360,
+    "timestamp": 1797534876
+  }
+}

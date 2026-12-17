@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "data": {
+    "items": [
+      {
+        "baselineVersionId": null,
+        "checksum": "eeb997d364fc06d3a5c6c56f006d75bc80593e5ae67c11f723d3cf43e1fb2164",
+        "checksumAlgorithm": "sha256-v1",
+        "id": "skillver_Im4brpSnnGcu6Bv8NlQ0Mase",
+        "legacyVersionLabel": "1.0.0",
+        "publishedAt": "2026-12-17T19:14:48.389Z",
+        "releaseNotes": null,
+        "skillId": 2590,
+        "versionNumber": 1
+      }
+    ],
+    "nextBeforeVersionNumber": null,
+    "pagination": {
+      "page_size": 50,
+      "has_more": false,
+      "next_token": ""
+    },
+    "skill": {
+      "currentPublishedVersionId": "skillver_Im4brpSnnGcu6Bv8NlQ0Mase",
+      "description": "玻尔·科学空间（Bohrium / SciX）本地 Skill 上云前体检与发布助手：检查 frontmatter、命名（kebab-case、bohrium- 前缀、目录名一致）、相对路径、脚本语法与 --help、触发/非触发描述、可移植性与第三方依赖、ZIP 体积与凭据/隐私泄露，输出 Markdown/JSON 体检报告与应触发/不应触发/边界自测提示词，并可生成 README 草稿与生态共建提交说明模板。当用户说「体检这个 Skill」「上云前检查」「发布前检查 SKILL.md」「生成 Skill README」「写玻尔共建提交说明」「查 Skill 能不能发布」时使用。不用于实际执行 bohr skills 发布或登录命令、不修改 Skill 业务逻辑或修复代码、不做 Skill 内容质量评审或学术审稿，也不用于检查非 Skill 目录的普通代码仓库。",
+      "descriptionZh": null,
+      "id": 2590,
+      "name": "scix-skill-lint",
+      "nameZh": null,
+      "versioningState": "ready",
+      "visibility": "public"
+    }
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "192806d7-947f-4a95-8de5-aed44373028a",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills versions list",
+    "duration_ms": 243,
+    "timestamp": 1797534906
+  }
+}
