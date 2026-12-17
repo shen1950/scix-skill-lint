@@ -1,0 +1,177 @@
+{
+  "tool": "scix-skill-lint",
+  "version": "1.0.0",
+  "generated_at": "2026-12-17T17:58:19Z",
+  "fail_on": "error",
+  "summary": {
+    "skills": 1,
+    "errors": 0,
+    "warns": 10,
+    "infos": 2,
+    "verdict": "pass"
+  },
+  "skills": [
+    {
+      "name": "citation-audit",
+      "dir_name": "citation-audit",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\citation-audit",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 10,
+        "info": 2
+      },
+      "package": {
+        "file_count": 18,
+        "raw_bytes": 163588,
+        "zip_bytes": 56716,
+        "largest": {
+          "file": "scripts/verify_refs.py",
+          "bytes": 77513
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/verify_refs.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 citation-audit 处理：核对参考文献、查引用真伪、校验 DOI、投稿或审稿前检查引文时使用：解析",
+          "按 citation-audit 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 citation-audit：文献综述或论文写作。",
+          "下面请求不应触发 citation-audit：查新检索。",
+          "下面请求不应触发 citation-audit：文献推荐。",
+          "下面请求不应触发 citation-audit：单纯调整参考文献格式或排版。"
+        ],
+        "boundary": [
+          "请求看似与 citation-audit 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 citation-audit 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 citation-audit 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "README.md",
+          "line": 44,
+          "location": "README.md:44",
+          "message": "文本含绝对用户路径（第 44 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 9,
+          "location": "STATUS.md:9",
+          "message": "文本含绝对用户路径（第 9 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 36,
+          "location": "STATUS.md:36",
+          "message": "文本含绝对用户路径（第 36 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 54,
+          "location": "STATUS.md:54",
+          "message": "文本含绝对用户路径（第 54 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "output",
+          "line": 1,
+          "location": "output:1",
+          "message": "目录含不应随包上传的内容：output（本地产出/报告目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "scripts/__pycache__",
+          "line": 1,
+          "location": "scripts/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "PORT003",
+          "severity": "info",
+          "file": "scripts/verify_refs.py",
+          "line": 947,
+          "location": "scripts/verify_refs.py:947",
+          "message": "可选第三方依赖 `docx`（try/except 导入，第 947 行）",
+          "suggestion": "确认降级路径可用，并在 SKILL.md/README 注明可选依赖与安装命令。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 2 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "tests/__pycache__",
+          "line": 1,
+          "location": "tests/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "tests/fixtures/__pycache__",
+          "line": 1,
+          "location": "tests/fixtures/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        }
+      ]
+    }
+  ]
+}

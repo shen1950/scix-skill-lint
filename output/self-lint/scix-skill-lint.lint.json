@@ -1,0 +1,104 @@
+{
+  "tool": "scix-skill-lint",
+  "version": "1.0.0",
+  "generated_at": "2026-12-17T17:58:18Z",
+  "fail_on": "error",
+  "summary": {
+    "skills": 1,
+    "errors": 0,
+    "warns": 1,
+    "infos": 2,
+    "verdict": "pass"
+  },
+  "skills": [
+    {
+      "name": "scix-skill-lint",
+      "dir_name": "scix-skill-lint",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\scix-skill-lint",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 1,
+        "info": 2
+      },
+      "package": {
+        "file_count": 9,
+        "raw_bytes": 139828,
+        "zip_bytes": 50549,
+        "largest": {
+          "file": "scripts/skill_lint.py",
+          "bytes": 70726
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/skill_lint.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/skill_report.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 scix-skill-lint 处理：玻尔·科学空间（Bohrium / SciX）本地 Skill 上云前体检与发布助手：检查 frontmatter、命名（kebab-case、bohrium-…",
+          "用户说「体检这个 Skill」（期望触发 scix-skill-lint）",
+          "用户说「上云前检查」（期望触发 scix-skill-lint）",
+          "用户说「发布前检查 SKILL.md」（期望触发 scix-skill-lint）",
+          "按 scix-skill-lint 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 scix-skill-lint：实际执行 bohr skills 发布或登录命令。",
+          "下面请求不应触发 scix-skill-lint：不修改 Skill 业务逻辑或修复代码。",
+          "下面请求不应触发 scix-skill-lint：Skill 内容质量评审或学术审稿。",
+          "下面请求不应触发 scix-skill-lint：检查非 Skill 目录的普通代码仓库。"
+        ],
+        "boundary": [
+          "请求看似与 scix-skill-lint 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 scix-skill-lint 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 scix-skill-lint 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "output",
+          "line": 1,
+          "location": "output:1",
+          "message": "目录含不应随包上传的内容：output（本地产出/报告目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "PORT003",
+          "severity": "info",
+          "file": "scripts/skill_lint.py",
+          "line": 444,
+          "location": "scripts/skill_lint.py:444",
+          "message": "可选第三方依赖 `yaml`（try/except 导入，第 444 行）",
+          "suggestion": "确认降级路径可用，并在 SKILL.md/README 注明可选依赖与安装命令。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 2 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        }
+      ]
+    }
+  ]
+}

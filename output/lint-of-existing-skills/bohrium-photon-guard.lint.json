@@ -1,0 +1,154 @@
+{
+  "tool": "scix-skill-lint",
+  "version": "1.0.0",
+  "generated_at": "2026-12-17T17:58:19Z",
+  "fail_on": "error",
+  "summary": {
+    "skills": 1,
+    "errors": 0,
+    "warns": 6,
+    "infos": 2,
+    "verdict": "pass"
+  },
+  "skills": [
+    {
+      "name": "bohrium-photon-guard",
+      "dir_name": "bohrium-photon-guard",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\bohrium-photon-guard",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 6,
+        "info": 2
+      },
+      "package": {
+        "file_count": 15,
+        "raw_bytes": 55641,
+        "zip_bytes": 25708,
+        "largest": {
+          "file": "tests/test_photon_guard.py",
+          "bytes": 13522
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/_bohrium_common.py",
+          "compile": "ok",
+          "help": "skipped"
+        },
+        {
+          "file": "scripts/photon_audit.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/photon_status.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 bohrium-photon-guard 处理：查询玻尔·科学空间（Bohrium / SciX）的光子余额、本月套餐剩余、额外光子、会员与礼包到期日以及光子收支流水对账",
+          "用户说「玻尔光子还剩多少」（期望触发 bohrium-photon-guard）",
+          "用户说「套餐什么时候到期」（期望触发 bohrium-photon-guard）",
+          "用户说「开审稿前看看额度」（期望触发 bohrium-photon-guard）",
+          "按 bohrium-photon-guard 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 bohrium-photon-guard：充值。",
+          "下面请求不应触发 bohrium-photon-guard：支付。",
+          "下面请求不应触发 bohrium-photon-guard：修改账号或重新登录。",
+          "下面请求不应触发 bohrium-photon-guard：Qoder。"
+        ],
+        "boundary": [
+          "请求看似与 bohrium-photon-guard 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 bohrium-photon-guard 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 bohrium-photon-guard 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "README.md",
+          "line": 24,
+          "location": "README.md:24",
+          "message": "文本含绝对用户路径（第 24 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "NAME003",
+          "severity": "warn",
+          "file": "SKILL.md",
+          "line": 2,
+          "location": "SKILL.md:2",
+          "message": "name `bohrium-photon-guard` 使用官方 bohrium- 前缀，上云前应改名",
+          "suggestion": "上云前改名为 scix-* 或自有前缀（同时改目录名与正文称呼）；在暂存目录改，不要破坏本机原件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 17,
+          "location": "STATUS.md:17",
+          "message": "文本含绝对用户路径（第 17 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "output",
+          "line": 1,
+          "location": "output:1",
+          "message": "目录含不应随包上传的内容：output（本地产出/报告目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "PY003",
+          "severity": "info",
+          "file": "scripts/_bohrium_common.py",
+          "line": 1,
+          "location": "scripts/_bohrium_common.py:1",
+          "message": "Python 脚本未发现 argparse，跳过 --help 运行检查",
+          "suggestion": "若脚本供 Agent 直接调用，建议增加 argparse 与 `if __name__ == \"__main__\":` 入口；库模块可忽略。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 1 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        }
+      ]
+    }
+  ]
+}

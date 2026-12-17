@@ -1,0 +1,101 @@
+{
+  "tool": "scix-skill-lint",
+  "version": "1.0.0",
+  "generated_at": "2026-12-17T17:58:19Z",
+  "fail_on": "error",
+  "summary": {
+    "skills": 1,
+    "errors": 0,
+    "warns": 2,
+    "infos": 1,
+    "verdict": "pass"
+  },
+  "skills": [
+    {
+      "name": "experiment-repro-audit",
+      "dir_name": "experiment-repro-audit",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\experiment-repro-audit",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 2,
+        "info": 1
+      },
+      "package": {
+        "file_count": 19,
+        "raw_bytes": 123535,
+        "zip_bytes": 51205,
+        "largest": {
+          "file": "scripts/leakage_scan.py",
+          "bytes": 36814
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/leakage_scan.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/summarize_results.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 experiment-repro-audit 处理：审查机器学习/时序预测实验（如锂电池剩余寿命预测 RUL）的复现严谨性与数据泄漏风险：静态扫描实验代码中的先归一化再划分、用测试集挑 epoch/模型、滑动窗口…",
+          "按 experiment-repro-audit 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 experiment-repro-audit：普通代码审查或代码质量检查。",
+          "下面请求不应触发 experiment-repro-audit：纯统计咨询（公式推导。",
+          "下面请求不应触发 experiment-repro-audit：检验方法选择）。",
+          "下面请求不应触发 experiment-repro-audit：单纯跑实验或调参。"
+        ],
+        "boundary": [
+          "请求看似与 experiment-repro-audit 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 experiment-repro-audit 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 experiment-repro-audit 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 1 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        }
+      ]
+    }
+  ]
+}

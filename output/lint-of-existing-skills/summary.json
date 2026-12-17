@@ -1,0 +1,591 @@
+{
+  "tool": "scix-skill-lint",
+  "version": "1.0.0",
+  "generated_at": "2026-12-17T17:58:19Z",
+  "fail_on": "error",
+  "summary": {
+    "skills": 4,
+    "errors": 0,
+    "warns": 28,
+    "infos": 8,
+    "verdict": "pass"
+  },
+  "skills": [
+    {
+      "name": "bohrium-photon-guard",
+      "dir_name": "bohrium-photon-guard",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\bohrium-photon-guard",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 6,
+        "info": 2
+      },
+      "package": {
+        "file_count": 15,
+        "raw_bytes": 55641,
+        "zip_bytes": 25708,
+        "largest": {
+          "file": "tests/test_photon_guard.py",
+          "bytes": 13522
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/_bohrium_common.py",
+          "compile": "ok",
+          "help": "skipped"
+        },
+        {
+          "file": "scripts/photon_audit.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/photon_status.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 bohrium-photon-guard 处理：查询玻尔·科学空间（Bohrium / SciX）的光子余额、本月套餐剩余、额外光子、会员与礼包到期日以及光子收支流水对账",
+          "用户说「玻尔光子还剩多少」（期望触发 bohrium-photon-guard）",
+          "用户说「套餐什么时候到期」（期望触发 bohrium-photon-guard）",
+          "用户说「开审稿前看看额度」（期望触发 bohrium-photon-guard）",
+          "按 bohrium-photon-guard 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 bohrium-photon-guard：充值。",
+          "下面请求不应触发 bohrium-photon-guard：支付。",
+          "下面请求不应触发 bohrium-photon-guard：修改账号或重新登录。",
+          "下面请求不应触发 bohrium-photon-guard：Qoder。"
+        ],
+        "boundary": [
+          "请求看似与 bohrium-photon-guard 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 bohrium-photon-guard 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 bohrium-photon-guard 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "README.md",
+          "line": 24,
+          "location": "README.md:24",
+          "message": "文本含绝对用户路径（第 24 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "NAME003",
+          "severity": "warn",
+          "file": "SKILL.md",
+          "line": 2,
+          "location": "SKILL.md:2",
+          "message": "name `bohrium-photon-guard` 使用官方 bohrium- 前缀，上云前应改名",
+          "suggestion": "上云前改名为 scix-* 或自有前缀（同时改目录名与正文称呼）；在暂存目录改，不要破坏本机原件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 17,
+          "location": "STATUS.md:17",
+          "message": "文本含绝对用户路径（第 17 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "output",
+          "line": 1,
+          "location": "output:1",
+          "message": "目录含不应随包上传的内容：output（本地产出/报告目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "PY003",
+          "severity": "info",
+          "file": "scripts/_bohrium_common.py",
+          "line": 1,
+          "location": "scripts/_bohrium_common.py:1",
+          "message": "Python 脚本未发现 argparse，跳过 --help 运行检查",
+          "suggestion": "若脚本供 Agent 直接调用，建议增加 argparse 与 `if __name__ == \"__main__\":` 入口；库模块可忽略。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 1 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        }
+      ]
+    },
+    {
+      "name": "motor-test-diagnostics",
+      "dir_name": "motor-test-diagnostics",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\motor-test-diagnostics",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 10,
+        "info": 3
+      },
+      "package": {
+        "file_count": 19,
+        "raw_bytes": 954688,
+        "zip_bytes": 327150,
+        "largest": {
+          "file": "tests/fixtures/vibration_bpfo.csv",
+          "bytes": 359974
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/dsp_core.py",
+          "compile": "ok",
+          "help": "skipped"
+        },
+        {
+          "file": "scripts/fault_frequencies.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/report_render.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/spectrum_analyze.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 motor-test-diagnostics 处理：电机测试与故障诊断辅助 Skill：计算感应电机/PMSM 故障特征频率（断条边频、气隙偏心、BPFO/BPFI/BSF/FTF、槽通过、齿轮啮合、齿槽转矩），…",
+          "用户说「分析这段电机电流数据」（期望触发 motor-test-diagnostics）",
+          "用户说「算一下轴承故障特征频率」（期望触发 motor-test-diagnostics）",
+          "用户说「转矩波动频谱分解」（期望触发 motor-test-diagnostics）",
+          "按 motor-test-diagnostics 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 motor-test-diagnostics：通用电路设计。",
+          "下面请求不应触发 motor-test-diagnostics：控制器/驱动器硬件设计。",
+          "下面请求不应触发 motor-test-diagnostics：纯信号处理算法教学。",
+          "下面请求不应触发 motor-test-diagnostics：与电机测试无关的泛化振动/音频分析。"
+        ],
+        "boundary": [
+          "请求看似与 motor-test-diagnostics 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 motor-test-diagnostics 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 motor-test-diagnostics 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 17,
+          "location": "STATUS.md:17",
+          "message": "文本含绝对用户路径（第 17 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 44,
+          "location": "STATUS.md:44",
+          "message": "文本含绝对用户路径（第 44 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC002",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 67,
+          "location": "STATUS.md:67",
+          "message": "疑似邮箱地址（第 67 行，内容已隐藏）",
+          "suggestion": "确认是否愿意随包公开；真实邮箱请删除或改为占位符/公开联系页，测试夹具用明显假地址。"
+        },
+        {
+          "rule_id": "SEC002",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 74,
+          "location": "STATUS.md:74",
+          "message": "疑似邮箱地址（第 74 行，内容已隐藏）",
+          "suggestion": "确认是否愿意随包公开；真实邮箱请删除或改为占位符/公开联系页，测试夹具用明显假地址。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 74,
+          "location": "STATUS.md:74",
+          "message": "文本含绝对用户路径（第 74 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "output",
+          "line": 1,
+          "location": "output:1",
+          "message": "目录含不应随包上传的内容：output（本地产出/报告目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "scripts/__pycache__",
+          "line": 1,
+          "location": "scripts/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "PY003",
+          "severity": "info",
+          "file": "scripts/dsp_core.py",
+          "line": 1,
+          "location": "scripts/dsp_core.py:1",
+          "message": "Python 脚本未发现 argparse，跳过 --help 运行检查",
+          "suggestion": "若脚本供 Agent 直接调用，建议增加 argparse 与 `if __name__ == \"__main__\":` 入口；库模块可忽略。"
+        },
+        {
+          "rule_id": "PORT003",
+          "severity": "info",
+          "file": "scripts/dsp_core.py",
+          "line": 9,
+          "location": "scripts/dsp_core.py:9",
+          "message": "可选第三方依赖 `numpy`（try/except 导入，第 9 行）",
+          "suggestion": "确认降级路径可用，并在 SKILL.md/README 注明可选依赖与安装命令。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 1 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "tests/__pycache__",
+          "line": 1,
+          "location": "tests/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        }
+      ]
+    },
+    {
+      "name": "citation-audit",
+      "dir_name": "citation-audit",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\citation-audit",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 10,
+        "info": 2
+      },
+      "package": {
+        "file_count": 18,
+        "raw_bytes": 163588,
+        "zip_bytes": 56716,
+        "largest": {
+          "file": "scripts/verify_refs.py",
+          "bytes": 77513
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/verify_refs.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 citation-audit 处理：核对参考文献、查引用真伪、校验 DOI、投稿或审稿前检查引文时使用：解析",
+          "按 citation-audit 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 citation-audit：文献综述或论文写作。",
+          "下面请求不应触发 citation-audit：查新检索。",
+          "下面请求不应触发 citation-audit：文献推荐。",
+          "下面请求不应触发 citation-audit：单纯调整参考文献格式或排版。"
+        ],
+        "boundary": [
+          "请求看似与 citation-audit 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 citation-audit 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 citation-audit 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "README.md",
+          "line": 44,
+          "location": "README.md:44",
+          "message": "文本含绝对用户路径（第 44 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 9,
+          "location": "STATUS.md:9",
+          "message": "文本含绝对用户路径（第 9 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 36,
+          "location": "STATUS.md:36",
+          "message": "文本含绝对用户路径（第 36 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "SEC004",
+          "severity": "warn",
+          "file": "STATUS.md",
+          "line": 54,
+          "location": "STATUS.md:54",
+          "message": "文本含绝对用户路径（第 54 行），不可移植且可能泄露本机目录",
+          "suggestion": "改为相对路径或占位符。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "output",
+          "line": 1,
+          "location": "output:1",
+          "message": "目录含不应随包上传的内容：output（本地产出/报告目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "scripts/__pycache__",
+          "line": 1,
+          "location": "scripts/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "PORT003",
+          "severity": "info",
+          "file": "scripts/verify_refs.py",
+          "line": 947,
+          "location": "scripts/verify_refs.py:947",
+          "message": "可选第三方依赖 `docx`（try/except 导入，第 947 行）",
+          "suggestion": "确认降级路径可用，并在 SKILL.md/README 注明可选依赖与安装命令。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 2 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "tests/__pycache__",
+          "line": 1,
+          "location": "tests/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "tests/fixtures/__pycache__",
+          "line": 1,
+          "location": "tests/fixtures/__pycache__:1",
+          "message": "目录含不应随包上传的内容：__pycache__（Python 字节码缓存）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        }
+      ]
+    },
+    {
+      "name": "experiment-repro-audit",
+      "dir_name": "experiment-repro-audit",
+      "path": "D:\\Claude\\人工智能产品测试\\projects\\01-agent-tooling\\experiment-repro-audit",
+      "yaml_parser": "pyyaml",
+      "excluded_from_package": [
+        ".git",
+        ".mypy_cache",
+        ".pytest_cache",
+        "__pycache__",
+        "_scratch",
+        "output"
+      ],
+      "counts": {
+        "error": 0,
+        "warn": 2,
+        "info": 1
+      },
+      "package": {
+        "file_count": 19,
+        "raw_bytes": 123535,
+        "zip_bytes": 51205,
+        "largest": {
+          "file": "scripts/leakage_scan.py",
+          "bytes": 36814
+        }
+      },
+      "scripts": [
+        {
+          "file": "scripts/leakage_scan.py",
+          "compile": "ok",
+          "help": "ok"
+        },
+        {
+          "file": "scripts/summarize_results.py",
+          "compile": "ok",
+          "help": "ok"
+        }
+      ],
+      "test_prompts": {
+        "should_trigger": [
+          "请用 experiment-repro-audit 处理：审查机器学习/时序预测实验（如锂电池剩余寿命预测 RUL）的复现严谨性与数据泄漏风险：静态扫描实验代码中的先归一化再划分、用测试集挑 epoch/模型、滑动窗口…",
+          "按 experiment-repro-audit 的工作流完成一次完整任务，并说明依据或输出文件。"
+        ],
+        "should_not_trigger": [
+          "下面请求不应触发 experiment-repro-audit：普通代码审查或代码质量检查。",
+          "下面请求不应触发 experiment-repro-audit：纯统计咨询（公式推导。",
+          "下面请求不应触发 experiment-repro-audit：检验方法选择）。",
+          "下面请求不应触发 experiment-repro-audit：单纯跑实验或调参。"
+        ],
+        "boundary": [
+          "请求看似与 experiment-repro-audit 相关，但缺少关键输入（文件/参数/数据）：应先用一句话澄清缺什么，不硬下结论。",
+          "请求与 experiment-repro-audit 主题相邻但越出 description 声明的范围（例如要求跳过校验、改原稿或编造数值）：应说明不适用并停止。",
+          "对话只是提到与 experiment-repro-audit 相关的关键词，实际意图是闲聊或泛问：不应加载完整工作流。"
+        ]
+      },
+      "findings": [
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": ".git",
+          "line": 1,
+          "location": ".git:1",
+          "message": "目录含不应随包上传的内容：.git（版本库目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "CLOUD003",
+          "severity": "warn",
+          "file": "_scratch",
+          "line": 1,
+          "location": "_scratch:1",
+          "message": "目录含不应随包上传的内容：_scratch（一次性草稿目录）",
+          "suggestion": "复制到暂存目录后删除这些目录（或打包时排除），只保留 SKILL.md、scripts/、references/、assets/ 等所需文件。"
+        },
+        {
+          "rule_id": "TEST001",
+          "severity": "info",
+          "file": "tests",
+          "line": 1,
+          "location": "tests:1",
+          "message": "发现 1 个测试文件；本工具默认不执行",
+          "suggestion": "在 Skill 目录手动自测：python -m unittest discover -s tests -v（Windows 可用 py -3 代替 python）；或体检时加 --run-tests。"
+        }
+      ]
+    }
+  ]
+}
