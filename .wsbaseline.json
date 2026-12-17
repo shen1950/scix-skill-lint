@@ -1,6 +1,9 @@
 {
-  "ts": "2026-12-18T01:58:47",
+  "ts": "2026-12-18T03:15:51",
   "root_stray": [],
   "archive": [],
-  "review": []
+  "review": [
+    "_scratch/cloud-stage/scix-skill-lint/scripts/skill_lint.py",
+    "_scratch/cloud-stage/scix-skill-lint/scripts/skill_report.py"
+  ]
 }
